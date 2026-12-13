@@ -99,38 +99,37 @@ const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<
 const STARS = "★★★★★";
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}`;
 
-// --- Lightbox ---
+// --- Lightbox (native <dialog>: traps focus, Esc closes, restores focus) ---
+const lb = $("lightbox");
 let lbList = [];
 let lbIndex = 0;
 let lbReturnFocus = null;
 function openLightbox(list, i) {
   lbList = list; lbIndex = i; lbReturnFocus = document.activeElement;
   showLb();
-  $("lightbox").hidden = false;
-  document.body.style.overflow = "hidden";
+  if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+  document.body.classList.add("lb-open");
   $("lbClose").focus();
 }
 function showLb() {
   const item = lbList[lbIndex];
   $("lbImg").src = item.src;
   $("lbImg").alt = item.alt || item.tag || "Photo";
-  $("lbCap").textContent = item.tag || item.alt || "";
+  $("lbCap").textContent = `${item.tag || item.alt || "Photo"} (${lbIndex + 1} of ${lbList.length})`;
 }
-function closeLightbox() {
-  $("lightbox").hidden = true;
-  document.body.style.overflow = "";
+function closeLightbox() { if (lb.open) lb.close(); else lb.removeAttribute("open"); }
+lb.addEventListener("close", () => {
+  document.body.classList.remove("lb-open");
   if (lbReturnFocus) lbReturnFocus.focus();
-}
+});
 function stepLb(d) { lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLb(); }
 $("lbClose").addEventListener("click", closeLightbox);
 $("lbPrev").addEventListener("click", () => stepLb(-1));
 $("lbNext").addEventListener("click", () => stepLb(1));
-$("lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
-document.addEventListener("keydown", (e) => {
-  if ($("lightbox").hidden) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") stepLb(-1);
-  if (e.key === "ArrowRight") stepLb(1);
+lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+lb.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
 });
 
 function tiles(gridId, list, cls, labelFn) {
@@ -184,7 +183,10 @@ function renderContact() {
   }).join("");
   $("addressText").innerHTML = CONFIG.address.map(esc).join("<br>");
   $("mapsLink").href = mapsUrl;
-  $("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapsQuery)}&output=embed`;
+  // Map only loads after consent (see consent.js) — we just tell it what to load.
+  const mapEmbed = $("mapEmbed");
+  mapEmbed.dataset.embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapsQuery)}&output=embed`;
+  mapEmbed.dataset.fallbackHref = mapsUrl;
 
   const tel = `tel:${CONFIG.phone.replace(/[^\d+]/g, "")}`;
   $("phoneLink").textContent = CONFIG.phone;
@@ -204,6 +206,17 @@ function renderContact() {
   if (!CONFIG.demoMode) $("demoRibbon").remove();
 }
 
+// --- Links that open a new tab tell screen-reader users so ---
+function markNewTabLinks(root = document) {
+  root.querySelectorAll('a[target="_blank"]').forEach((a) => {
+    if (a.querySelector(".sr-only")) return;
+    const s = document.createElement("span");
+    s.className = "sr-only";
+    s.textContent = " (opens in a new tab)";
+    a.appendChild(s);
+  });
+}
+
 // --- Mobile nav ---
 const navToggle = $("navToggle");
 const navLinks = $("navLinks");
@@ -212,16 +225,23 @@ navToggle.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", String(isOpen));
   navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
-navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+function closeNav(returnFocus) {
+  if (!navLinks.classList.contains("open")) return;
   navLinks.classList.remove("open");
   navToggle.setAttribute("aria-expanded", "false");
   navToggle.setAttribute("aria-label", "Open menu");
-}));
+  if (returnFocus) navToggle.focus();
+}
+navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => closeNav(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeNav(true); });
+document.addEventListener("click", (e) => {
+  if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) closeNav(false);
+});
 
 // --- Reveal on scroll ---
 function initReveal() {
   const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach((el) => el.classList.add("in")); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -233,4 +253,5 @@ renderServices();
 renderGalleries();
 renderReviews();
 renderContact();
+markNewTabLinks();
 initReveal();

@@ -1,0 +1,85 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit (Frameworks/_compliance-kit/build.py). Rebuild the legal pages after editing: python3 ../../Frameworks/_compliance-kit/build.py .",
+  "demo": true,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "Fern's Barbershop",
+    "address": [
+      "257 Robinson St N",
+      "Grimsby, ON L3M 3E2"
+    ],
+    "city": "Grimsby",
+    "province": "Ontario",
+    "phone": "(289) 921-1860",
+    "email": ""
+  },
+  "hosting": {
+    "name": "GitHub Pages",
+    "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+  },
+  "third_parties": [
+    {
+      "name": "GitHub Pages",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+    },
+    {
+      "name": "Resurva",
+      "purpose": "Our online booking system. When you book, it collects your name, contact details and appointment choice.",
+      "policy": ""
+    },
+    {
+      "name": "Google Maps",
+      "purpose": "Shows our location on an embedded map, only if you allow functional content.",
+      "policy": "https://policies.google.com/privacy"
+    }
+  ],
+  "forms": [],
+  "embeds": [
+    {
+      "provider": "Google Maps",
+      "purpose": "Shows an interactive map of our location.",
+      "policy": "https://policies.google.com/technologies/cookies"
+    }
+  ],
+  "booking": {
+    "enabled": true,
+    "title": "Booking & Cancellation Policy",
+    "provider": "Resurva",
+    "provider_url": "http://ferns.resurva.com/",
+    "notice_hours": 24,
+    "late_minutes": 10,
+    "no_show": "If you miss an appointment without letting us know, we may ask you to prepay for future bookings.",
+    "payment_note": "Payment is taken in the shop after your service. Prices are listed on our booking page and are in Canadian dollars.",
+    "satisfaction": "If something isn't right with your cut, let us know within 7 days and we'll fix it with a free touch-up. Because a service can't be returned, we don't offer cash refunds for completed services.",
+    "kids": "Bespoke Junior cuts are for gentlemen under 12. A parent or guardian must book for them and stay in the shop during the appointment. If your little gentleman can sit like a gentleman, we can make him look like one."
+  },
+  "refunds": {
+    "enabled": false
+  },
+  "accessibility_limits": "Our online booking page is run by Resurva and our map by Google, so we can't control their accessibility. If either gives you trouble, call us at (289) 921-1860 and we'll book you in by phone. Our address is 257 Robinson St N, Grimsby.",
+  "theme": {
+    "bg": "#f5f0e6",
+    "surface": "#fffdf8",
+    "ink": "#17171a",
+    "muted": "#57534b",
+    "line": "#ddd3bf",
+    "brand": "#1c3b2f",
+    "on_brand": "#ffffff",
+    "link": "#1c3b2f",
+    "focus": "#b33a2e",
+    "font_head": "\"Oswald\", \"Arial Narrow\", Impact, sans-serif",
+    "font_body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "fonts_css": "fonts.css",
+    "consent": {
+      "bg": "#17171a",
+      "ink": "#f5f0e6",
+      "muted": "#c9c5bb",
+      "line": "#4a4a4f",
+      "brand": "#f5f0e6",
+      "on_brand": "#17171a",
+      "focus": "#c9a45c"
+    }
+  }
+}

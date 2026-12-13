@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,16 +21,19 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
-    <!-- ===== Demo ribbon (remove for the live site) ===== -->
-    <div class="demo-ribbon" id="demoRibbon">
-        Concept website prepared for Fern's Barbershop by <strong>PowerStudio</strong>
-    </div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ===== Demo ribbon (set CONFIG.demoMode = false for the live site) ===== -->
+    <aside class="demo-ribbon" id="demoRibbon" aria-label="About this website">
+        <p>Concept website prepared for Fern's Barbershop by <strong>PowerStudio</strong></p>
+    </aside>
 
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
@@ -39,7 +42,7 @@
                 <img src="assets/ferns-logo.jpg" alt="" class="brand-logo" width="46" height="46">
                 <span class="brand-name">Fern's <span class="brand-sub">Barbershop</span></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
             <nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -53,12 +56,13 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="heroTitle">
         <div class="wrap hero-inner">
             <div class="hero-copy">
                 <p class="eyebrow"><span class="pole" aria-hidden="true"></span>Traditional barbering · Grimsby, ON</p>
-                <h1>Welcome.<br><em>Have a seat.</em></h1>
+                <h1 id="heroTitle">Welcome.<br><em>Have a seat.</em></h1>
                 <p class="lede">Bespoke haircuts, beard work and hot towel straight razor shaves on Robinson Street North. Good conversation and a great playlist included.</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary book-link" href="#" target="_blank" rel="noopener">Book Your Chair</a>
@@ -66,7 +70,7 @@
                 </div>
                 <a class="rating-chip" href="#reviews">
                     <span class="stars" aria-hidden="true">★★★★★</span>
-                    <span><strong data-rating></strong> on Google · <span data-count></span> reviews</span>
+                    <span><strong data-rating></strong><span class="sr-only"> out of 5</span> on Google · <span data-count></span> reviews</span>
                 </a>
             </div>
             <div class="hero-art">
@@ -99,7 +103,7 @@
                 <p>Old-school craft, modern cuts. Every haircut is finished the traditional way: straight razor outline, hot lather, hot towel and a splash of aftershave.</p>
             </div>
             <div class="services-grid" id="servicesGrid"></div>
-            <p class="services-note">Prices in CAD. Book any service online, any time. <a class="book-link" href="#" target="_blank" rel="noopener">See availability →</a></p>
+            <p class="services-note">Prices in CAD. Book any service online, any time. <a class="book-link" href="#" target="_blank" rel="noopener">See availability <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
 
@@ -112,7 +116,7 @@
                 <p>Classic pompadours, tapered sides, sculpted beards and everything in between. Tap a photo to see it bigger.</p>
             </div>
             <div class="work-grid" id="workGrid"></div>
-            <p class="work-more"><a id="igLink" href="#" target="_blank" rel="noopener">More on Instagram →</a></p>
+            <p class="work-more"><a id="igLink" href="#" target="_blank" rel="noopener">More on Instagram <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
 
@@ -199,7 +203,7 @@
                 </div>
             </div>
             <div class="reviews-grid" id="reviewsGrid"></div>
-            <p class="reviews-more"><a id="reviewsLink" href="#" target="_blank" rel="noopener">Read all reviews on Google →</a></p>
+            <p class="reviews-more"><a id="reviewsLink" href="#" target="_blank" rel="noopener">Read all reviews on Google <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
 
@@ -229,7 +233,9 @@
             </div>
             <div class="visit-grid">
                 <div class="map-card">
-                    <iframe id="mapFrame" title="Map to Fern's Barbershop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="cc-embed" id="mapEmbed" data-consent="functional"
+                         data-embed-name="the map" data-embed-title="Map to Fern's Barbershop"
+                         data-fallback-text="Open in Google Maps"></div>
                 </div>
                 <div class="visit-info">
                     <div class="info-card">
@@ -251,6 +257,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== Footer ===== -->
     <footer class="footer">
         <div class="wrap footer-inner">
@@ -261,28 +269,40 @@
             <div class="footer-meta">
                 <p>&copy; <span id="year"></span> Fern's Barbershop · 257 Robinson St N, Grimsby, ON</p>
                 <p class="footer-social" id="footerSocial"></p>
+                <nav class="footer-legal" aria-label="Legal">
+                    <ul>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="booking-policy.html">Booking &amp; cancellations</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><button type="button" class="linkbtn" data-cc-open>Cookie settings</button></li>
+                    </ul>
+                </nav>
                 <p class="footer-credits">Website by <strong>PowerStudio</strong></p>
             </div>
         </div>
     </footer>
 
     <!-- ===== Mobile sticky book bar ===== -->
-    <div class="mobile-bar">
+    <nav class="mobile-bar" aria-label="Quick actions">
         <a class="mb-call" id="mbCall" href="#">Call</a>
         <a class="mb-book book-link" href="#" target="_blank" rel="noopener">Book Now</a>
-    </div>
+    </nav>
 
     <!-- ===== Lightbox ===== -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-        <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
-        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">❮</button>
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lbCap">
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close photo viewer"><span aria-hidden="true">✕</span></button>
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><span aria-hidden="true">❮</span></button>
         <figure class="lb-figure">
-            <img id="lbImg" src="" alt="">
-            <figcaption id="lbCap"></figcaption>
+            <img id="lbImg" src="data:," alt="">
+            <figcaption id="lbCap" aria-live="polite"></figcaption>
         </figure>
-        <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">❯</button>
-    </div>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><span aria-hidden="true">❯</span></button>
+    </dialog>
 
     <script src="app.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
 </body>
 </html>

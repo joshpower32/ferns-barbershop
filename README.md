@@ -27,7 +27,30 @@ Their Google "Website" link currently goes straight to the bare Resurva booking 
 - `HOURS`: the listings disagree. Tue–Thu use Fresha (Tue 10–5, Wed 9:30–6, Thu 10–7). Fri–Sat use Birdeye (Fri 9–6, Sat 8–4). Birdeye also lists Tuesday as closed. Confirm with Roger.
 - Barber names and the About copy: confirm that Roger and Barney are both still at the shop, and get a line or two in their own words.
 - Products: Victory Barber & Brand is shown in their photos. Confirm they still stock it.
-- `CONFIG.demoMode`: set it to `false` to remove the "Concept website" ribbon. Also remove the `noindex` meta tag in `index.html` for the live site.
+- `CONFIG.demoMode`: set it to `false` to remove the "Concept website" ribbon. Also remove the `noindex` meta tag in `index.html`, set `"demo": false` in `site.json` and rebuild the legal pages.
+- Resurva's privacy-policy link is blank in `site.json`. Add it once you've confirmed the address.
+
+## Legal pages, consent & accessibility
+
+Built with the PowerStudio compliance kit (`Frameworks/_compliance-kit`). Settings live in `site.json`; to rebuild the legal pages after a change:
+
+```bash
+python3 "../../Frameworks/_compliance-kit/build.py" .
+```
+
+- **Pages:** `privacy.html`, `terms.html`, `cookies.html`, `booking-policy.html`, `accessibility.html`, all linked in the footer with a **Cookie settings** button
+- **Cookie consent:** opt-in banner where Reject is as prominent as Accept, plus a preferences dialog. The Google Map only loads after consent, and there's an "Open in Google Maps" link as a fallback
+- **No third-party requests on first load:** fonts are self-hosted (`fonts.css`, `assets/fonts/`)
+- **Accessibility:** passes an automated axe scan at WCAG 2.2 AA with 0 violations (desktop and mobile). The site also has:
+  - a skip link and landmarks
+  - a native `<dialog>` photo viewer (traps focus, Esc closes, focus returns to the photo you opened)
+  - Esc to close the mobile menu
+  - links marked when they open a new tab
+  - no auto-playing motion, and reduced motion is respected
+- **No forms:** booking happens on Resurva, so no consent checkbox is needed here
+- In demo mode (`"demo": true` in `site.json`), the legal pages show a "Draft for review" note and are `noindex`
+
+**Before going live:** have the owner read every policy, and confirm the booking/cancellation terms. Those terms are sensible defaults, not the shop's stated rules. Also add an email address to `site.json` if they have one, then rebuild. These templates are not legal advice.
 
 ## Hosting (demo)
 
