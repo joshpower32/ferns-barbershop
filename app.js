@@ -72,12 +72,12 @@ const WORK = [
   { src: "assets/haircut-8.jpg", tag: "Classic taper" },
 ];
 
+// Laid out at roughly the photos' native size (~225px) so they stay sharp.
 const SHOP = [
-  { src: "assets/indoor-view1.png", alt: "Barber station with a red and chrome chair" },
   { src: "assets/indoor-view-7.jpg", alt: "Barber chair and tool chest" },
   { src: "assets/indoor-view3.jpg", alt: "Shears, combs and clippers laid out" },
-  { src: "assets/indoor-view6.jpg", alt: "Leather chair with a fresh hot towel" },
   { src: "assets/indoor-view4.jpg", alt: "Victory Barber & Brand products" },
+  { src: "assets/indoor-view6.jpg", alt: "Leather chair with a fresh hot towel" },
 ];
 
 const PRODUCTS = [
